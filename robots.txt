@@ -1,5 +1,0 @@
-User-agent: *
-Allow: /
-
-# Ganti URL di bawah dengan alamat GitHub Pages Anda setelah deploy
-Sitemap: https://username-anda.github.io/acil-idang-store/sitemap.xml
