@@ -20,7 +20,2588 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <style>
+/* ==========================================================================
+   Acil Idang Store — Stylesheet Utama
+   Tema: Deep Forest Green & Electric Lime (Modern Dark Editorial Store)
+   ========================================================================== */
+
+:root {
+  --bg: #071812;
+  --bg-deep: #05110c;
+  --bg-elevated: #0d231a;
+  --surface: #0f261d;
+  --surface-alt: #143225;
+  --surface-hover: #183b2c;
+  --glass: rgba(15, 38, 29, 0.72);
+
+  --ink: #f2f7f3;
+  --ink-muted: #9eb5a6;
+  --ink-soft: #7b9685;
+  --border: rgba(186, 224, 198, 0.14);
+  --border-strong: rgba(186, 224, 198, 0.28);
+
+  --accent: #c6f056;
+  --accent-hover: #d5f678;
+  --accent-ink: #071812;
+  --accent-soft: rgba(198, 240, 86, 0.14);
+  --accent-border: rgba(198, 240, 86, 0.38);
+
+  --dark: #05110c;
+  --pill-nav: #f4f7f5;
+  --pill-nav-ink: #0a1f17;
+
+  --success: #4ade80;
+  --success-soft: rgba(74, 222, 128, 0.14);
+  --warn: #facc15;
+  --warn-soft: rgba(250, 204, 21, 0.15);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.16);
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 38px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.62);
+  --glow-lime: 0 0 26px rgba(198, 240, 86, 0.2);
+
+  --container: 1160px;
+  --header-offset: 112px;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(ellipse 68% 46% at 80% 6%, rgba(88, 138, 86, 0.34), transparent 62%),
+    radial-gradient(ellipse 52% 40% at 14% 26%, rgba(30, 82, 56, 0.38), transparent 65%),
+    radial-gradient(ellipse 60% 42% at 50% 92%, rgba(44, 96, 62, 0.24), transparent 70%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 0;
+  }
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 12px;
+  top: -60px;
+  z-index: 100;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+  font-weight: 800;
+  transition: top 0.15s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+.container {
+  width: min(100% - 32px, var(--container));
+  margin-inline: auto;
+}
+
+.muted {
+  color: var(--ink-muted);
+}
+
+.small {
+  font-size: 0.85rem;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+  white-space: nowrap;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+  box-shadow: 0 8px 22px rgba(198, 240, 86, 0.24);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 10px 26px rgba(198, 240, 86, 0.34);
+}
+
+.btn-dark {
+  background: var(--surface-alt);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-dark:hover {
+  background: var(--surface-hover);
+  border-color: var(--accent-border);
+}
+
+.btn-light {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.btn-light:hover {
+  background: var(--accent-hover);
+}
+
+.btn-outline {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  border-color: var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.btn-danger-outline {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: rgba(251, 113, 133, 0.38);
+}
+
+.btn-danger-outline:hover {
+  background: rgba(251, 113, 133, 0.24);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+}
+
+.btn-ghost-light {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  border-color: var(--border-strong);
+  backdrop-filter: blur(8px);
+}
+
+.btn-ghost-light:hover {
+  background: rgba(198, 240, 86, 0.12);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.file-btn {
+  position: relative;
+  cursor: pointer;
+}
+
+.link-btn {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Announcement Bar ---------- */
+.topbar {
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--border);
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.topbar-inner {
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-block: 6px;
+}
+
+.topbar p {
+  margin: 0;
+}
+
+/* ---------- Navbar (Floating White Pill inspired by reference) ---------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(7, 24, 18, 0.8);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-inner {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-style: italic;
+  font-size: 1rem;
+  letter-spacing: -0.04em;
+  box-shadow: var(--glow-lime);
+}
+
+.brand-text {
+  font-weight: 800;
+  font-size: 1.05rem;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+}
+
+.brand-text span {
+  color: var(--accent);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  background: var(--pill-nav);
+  padding: 5px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+@media (min-width: 860px) {
+  .nav-links {
+    display: flex;
+  }
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--pill-nav-ink);
+  padding: 7px 15px;
+  border-radius: var(--radius-pill);
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.nav-links a:hover {
+  background: rgba(7, 24, 18, 0.08);
+}
+
+.nav-links a.is-active {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.icon-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
+}
+
+.icon-btn svg,
+.btn-cart svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.btn-cart {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 14px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.86rem;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.btn-cart:hover {
+  background: rgba(198, 240, 86, 0.12);
+  border-color: var(--accent-border);
+}
+
+.pill-count {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.72rem;
+  font-weight: 800;
+  display: inline-grid;
+  place-items: center;
+}
+
+.icon-btn .pill-count {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+}
+
+.cart-label {
+  display: none;
+}
+
+@media (min-width: 520px) {
+  .cart-label {
+    display: inline;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero-section {
+  padding-block: 20px 10px;
+}
+
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(circle at 78% 36%, rgba(154, 196, 98, 0.24), transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(28, 76, 52, 0.45), transparent 52%),
+    linear-gradient(125deg, #071912 10%, #102a1f 58%, #0c2218 100%);
+  color: var(--ink);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding: 30px 22px;
+  box-shadow: var(--shadow-md);
+}
+
+.hero-card::before {
+  content: '';
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  border: 1px solid rgba(198, 240, 86, 0.22);
+  pointer-events: none;
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    padding-block: 26px 14px;
+  }
+
+  .hero-card {
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    padding: 50px 52px;
+    gap: 40px;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.hero-eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 42px;
+  height: 1px;
+  background: var(--accent-border);
+}
+
+.hero-content h1 {
+  margin: 14px 0 14px;
+  font-size: clamp(2.15rem, 5.2vw, 3.7rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: #f6faf7;
+}
+
+.hero-content h1 .accent-script {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 1.28em;
+  color: var(--accent);
+  letter-spacing: 0;
+  line-height: 0.9;
+  display: inline-block;
+  position: relative;
+}
+
+.hero-content h1 .accent-script::after {
+  content: '';
+  position: absolute;
+  left: 2%;
+  right: -2%;
+  bottom: 2px;
+  height: 3px;
+  border-radius: 99px;
+  background: var(--accent);
+  transform: rotate(-2deg);
+  opacity: 0.85;
+}
+
+.hero-content h1 .accent-text {
+  color: var(--accent);
+}
+
+.hero-sub {
+  margin: 0 0 24px;
+  max-width: 46ch;
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  gap: 24px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+}
+
+.hero-stats strong {
+  display: block;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.hero-stats span {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+}
+
+.hero-media {
+  position: relative;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.hero-media::before {
+  content: '';
+  position: absolute;
+  width: min(92%, 380px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  border: 1.5px solid rgba(198, 240, 86, 0.36);
+  box-shadow: 0 0 50px rgba(198, 240, 86, 0.14), inset 0 0 36px rgba(198, 240, 86, 0.08);
+  pointer-events: none;
+}
+
+.hero-media img {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+  border: 1px solid var(--border-strong);
+}
+
+.hero-placeholder {
+  position: relative;
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 4 / 3;
+  border-radius: 20px;
+  background: rgba(198, 240, 86, 0.05);
+  border: 1px dashed var(--accent-border);
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+
+.hero-placeholder span {
+  font-size: 0.95rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-muted);
+}
+
+.hero-placeholder strong {
+  font-family: 'Caveat', cursive;
+  font-size: 3rem;
+  color: var(--accent);
+  line-height: 1;
+}
+
+/* ---------- Trust Strip ---------- */
+.trust-section {
+  padding-block: 14px 8px;
+}
+
+.trust-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 720px) {
+  .trust-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+  }
+}
+
+.trust-item {
+  background: var(--glass);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  backdrop-filter: blur(8px);
+}
+
+.trust-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.trust-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.trust-item h3 {
+  margin: 0 0 2px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.trust-item p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 0.81rem;
+}
+
+/* ---------- Promo Banner ---------- */
+.promo-wrap {
+  padding-top: 14px;
+}
+
+.promo-banner {
+  background:
+    radial-gradient(circle at 12% 50%, rgba(198, 240, 86, 0.22), transparent 46%),
+    linear-gradient(115deg, #0d261c 0%, #173c29 100%);
+  color: var(--ink);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-lg);
+  padding: 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.promo-tag {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+.promo-banner p {
+  flex: 1 1 220px;
+  margin: 0;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+/* ---------- Catalog ---------- */
+.catalog-section {
+  padding-block: 34px 22px;
+  scroll-margin-top: var(--header-offset);
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head h2 {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.85rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #f4f9f5;
+}
+
+.section-desc {
+  margin: 2px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.87rem;
+}
+
+.active-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  border: 0;
+}
+
+/* Toolbar */
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+@media (min-width: 768px) {
+  .toolbar {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+  }
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 16px;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.search-box input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 42px 10px 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
+
+.search-box input::placeholder {
+  color: var(--ink-soft);
+}
+
+.search-box input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.clear-search {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 0;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.toolbar-selects {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.toolbar-selects select:last-child {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .toolbar-selects {
+    display: flex;
+  }
+}
+
+.toolbar-selects select {
+  min-height: 46px;
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+
+/* Category Pills */
+.category-bar {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.category-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 5px 15px 5px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-weight: 600;
+  font-size: 0.84rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.16s ease;
+}
+
+.cat-btn img,
+.cat-btn .cat-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--surface-alt);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  font-size: 0.82rem;
+}
+
+.cat-btn:hover {
+  border-color: var(--accent-border);
+  color: var(--ink);
+}
+
+.cat-btn.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+  font-weight: 800;
+  box-shadow: 0 6px 18px rgba(198, 240, 86, 0.22);
+}
+
+.cat-btn.active .cat-icon {
+  background: var(--bg);
+  color: var(--accent);
+}
+
+/* Product Grid */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1000px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+.product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(180deg, #102a1f 0%, #0b1f17 100%);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md), 0 0 24px rgba(198, 240, 86, 0.08);
+  border-color: var(--accent-border);
+}
+
+.product-thumb {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background: #143225;
+  overflow: hidden;
+}
+
+.product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.product-card:hover .product-thumb img {
+  transform: scale(1.05);
+}
+
+.img-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #10281e, #1a3d2d);
+  color: var(--ink-muted);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 12px;
+}
+
+.badge-stack {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  z-index: 2;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.69rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.badge-label {
+  background: rgba(7, 24, 18, 0.85);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  backdrop-filter: blur(6px);
+}
+
+.badge-label.is-sale {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.badge-label.is-baru {
+  background: rgba(74, 222, 128, 0.9);
+  color: #052012;
+  border-color: transparent;
+}
+
+.badge-label.is-hot {
+  background: #facc15;
+  color: #1f1a04;
+  border-color: transparent;
+}
+
+.badge-discount {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.badge-soldout {
+  background: rgba(5, 17, 12, 0.88);
+  color: var(--danger);
+  border: 1px solid rgba(251, 113, 133, 0.4);
+}
+
+.fav-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(7, 24, 18, 0.72);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+  backdrop-filter: blur(6px);
+  transition: transform 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.fav-btn:hover {
+  transform: scale(1.08);
+  border-color: var(--accent-border);
+}
+
+.fav-btn.is-fav {
+  color: var(--accent);
+  border-color: var(--accent-border);
+}
+
+.product-info {
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+.product-meta {
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--accent);
+  opacity: 0.88;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.product-title {
+  margin: 0;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.product-price {
+  margin-top: auto;
+  padding-top: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.price-now {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.price-old {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  text-decoration: line-through;
+}
+
+.product-sizes-hint {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--surface);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin: 0 0 6px;
+}
+
+.empty-state p {
+  margin: 0 0 16px;
+  color: var(--ink-muted);
+}
+
+/* ---------- Size Guide ---------- */
+.size-section {
+  padding-block: 24px 52px;
+  scroll-margin-top: var(--header-offset);
+}
+
+.size-card {
+  background: linear-gradient(140deg, #0f261d 0%, #0a1b14 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 820px) {
+  .size-card {
+    grid-template-columns: 0.9fr 1.1fr;
+    padding: 34px;
+    align-items: start;
+  }
+}
+
+.size-card h2 {
+  margin: 0 0 8px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.size-tips {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  display: grid;
+  gap: 6px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: rgba(5, 17, 12, 0.45);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+th,
+td {
+  padding: 10px 14px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  background: rgba(198, 240, 86, 0.08);
+  font-weight: 700;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+tr:last-child td {
+  border-bottom: 0;
+}
+
+.accent-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.shipping-note {
+  margin: 8px 0 12px;
+}
+
+.saved-addr-note {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* ---------- Testimonials ---------- */
+.testimonials-section {
+  padding-block: 10px 30px;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+@media (min-width: 680px) {
+  .testimonials-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.testimonial-card {
+  background: linear-gradient(160deg, #0f281e 0%, #0a1b14 100%);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.testimonial-stars {
+  color: var(--accent);
+  font-size: 0.92rem;
+  letter-spacing: 0.1em;
+}
+
+.testimonial-text {
+  margin: 0;
+  color: var(--ink);
+  font-size: 0.9rem;
+  line-height: 1.55;
+  flex: 1;
+}
+
+.testimonial-author {
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.testimonial-author strong {
+  font-size: 0.88rem;
+  color: #fff;
+}
+
+.testimonial-author span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+/* ---------- FAQ ---------- */
+.faq-section {
+  padding-block: 10px 56px;
+  scroll-margin-top: var(--header-offset);
+}
+
+.faq-list {
+  display: grid;
+  gap: 10px;
+}
+
+.faq-list details {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.faq-list details[open] {
+  border-color: var(--accent-border);
+}
+
+.faq-list summary {
+  padding: 15px 18px;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list details p {
+  margin: 0;
+  padding: 0 18px 16px;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ---------- Social Links ---------- */
+.social-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.social-pill:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ---------- Floating WhatsApp ---------- */
+.floating-wa {
+  position: fixed;
+  left: 16px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 41;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: var(--radius-pill);
+  background: #143828;
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.86rem;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+
+.floating-wa:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+  transform: translateY(-2px);
+}
+
+.floating-wa svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.floating-wa span {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .floating-wa {
+    bottom: 20px;
+  }
+  .floating-wa span {
+    display: inline;
+  }
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  background: var(--bg-deep);
+  border-top: 1px solid var(--border);
+  color: var(--ink-muted);
+  padding-top: 42px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+}
+
+.footer-brand p {
+  margin: 12px 0 0;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  white-space: pre-line;
+  max-width: 44ch;
+}
+
+.site-footer h4 {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.site-footer ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.site-footer ul a {
+  text-decoration: none;
+}
+
+.site-footer ul a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 16px;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+.admin-trigger {
+  background: rgba(198, 240, 86, 0.08);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.admin-trigger:hover {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+/* ---------- Mobile Bottom Nav ---------- */
+.mobile-nav {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: rgba(11, 29, 22, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+}
+
+@media (min-width: 768px) {
+  .mobile-nav {
+    display: none;
+  }
+}
+
+.mobile-nav button {
+  position: relative;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  border-radius: 14px;
+}
+
+.mobile-nav button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mobile-nav button.active {
+  color: var(--accent-ink);
+  background: var(--accent);
+}
+
+.mobile-cart-btn em {
+  position: absolute;
+  top: 2px;
+  right: 12px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-style: normal;
+  font-size: 0.65rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- Floating Checkout ---------- */
+.floating-checkout {
+  position: fixed;
+  right: 16px;
+  bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+  z-index: 42;
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 13px 20px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 0.9rem;
+  box-shadow: 0 10px 28px rgba(198, 240, 86, 0.34);
+}
+
+.floating-checkout:hover {
+  background: var(--accent-hover);
+}
+
+@media (min-width: 768px) {
+  .floating-checkout {
+    bottom: 20px;
+  }
+}
+
+/* ---------- Toast ---------- */
+.toast-stack {
+  position: fixed;
+  left: 50%;
+  bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 120;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  width: min(92vw, 380px);
+}
+
+@media (min-width: 768px) {
+  .toast-stack {
+    bottom: 24px;
+  }
+}
+
+.toast {
+  background: #143225;
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+  animation: toast-in 0.2s ease;
+}
+
+.toast.is-error {
+  background: #401320;
+  border-color: rgba(251, 113, 133, 0.45);
+  color: #ffe4e8;
+}
+
+.toast.is-success {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Dialogs & Drawers ---------- */
+dialog {
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+
+dialog::backdrop {
+  background: rgba(3, 10, 7, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.modal {
+  width: min(94vw, 620px);
+  max-height: 92vh;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-sm {
+  width: min(94vw, 420px);
+}
+
+.modal-wide {
+  width: min(96vw, 860px);
+}
+
+.modal-xl {
+  width: min(96vw, 980px);
+  height: min(92vh, 840px);
+}
+
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100vw, 460px);
+  border-radius: var(--radius-lg) 0 0 var(--radius-lg);
+  border-right: 0;
+}
+
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 500px) {
+  .drawer {
+    border-radius: 0;
+    border: 0;
+  }
+}
+
+.modal-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.modal-head strong {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.modal-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+}
+
+.close-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.modal-body,
+.drawer-body {
+  padding: 18px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ---------- Product Detail Layout ---------- */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .detail-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+}
+
+.gallery-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+}
+
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+
+.gallery-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  scroll-snap-align: center;
+}
+
+.gallery-counter {
+  margin: 8px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.gallery-thumbs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  margin-top: 8px;
+  padding-bottom: 2px;
+}
+
+.gallery-thumbs button {
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  overflow: hidden;
+  flex: 0 0 60px;
+  height: 60px;
+  background: var(--surface-alt);
+}
+
+.gallery-thumbs button.active {
+  border-color: var(--accent);
+}
+
+.gallery-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-sku {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.detail-title {
+  margin: 4px 0 10px;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.detail-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.detail-price .price-now {
+  font-size: 1.5rem;
+  color: var(--accent);
+}
+
+.size-picker {
+  margin-bottom: 16px;
+}
+
+.size-picker-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.86rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.size-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.size-chip {
+  min-width: 52px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  font-size: 0.88rem;
+  transition: all 0.14s ease;
+}
+
+.size-chip:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.size-chip.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: var(--accent);
+}
+
+.size-chip:disabled {
+  opacity: 0.35;
+  text-decoration: line-through;
+  cursor: not-allowed;
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+@media (min-width: 440px) {
+  .detail-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.spec-table {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 14px;
+  background: rgba(5, 17, 12, 0.4);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 8px;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-row:last-child {
+  border-bottom: 0;
+}
+
+.spec-row span:first-child {
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.detail-desc {
+  margin: 12px 0 0;
+  font-size: 0.9rem;
+  color: var(--ink);
+  white-space: pre-line;
+}
+
+/* ---------- Cart ---------- */
+.cart-item {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.cart-item:last-child {
+  border-bottom: 0;
+}
+
+.cart-item img,
+.cart-item .img-fallback {
+  width: 72px;
+  height: 72px;
+  border-radius: 12px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.cart-item-title {
+  font-weight: 700;
+  font-size: 0.92rem;
+  line-height: 1.3;
+}
+
+.cart-item-meta {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin: 2px 0 8px;
+}
+
+.cart-item-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.qty-control {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  background: var(--surface);
+}
+
+.qty-control button {
+  width: 30px;
+  height: 30px;
+  border: 0;
+  background: none;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.qty-control button:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.qty-control span {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.cart-remove {
+  border: 0;
+  background: none;
+  color: var(--danger);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 4px 6px;
+}
+
+.cart-summary {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-strong);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+}
+
+.summary-row.total {
+  font-size: 1.08rem;
+  color: var(--accent);
+  padding-top: 8px;
+  margin-top: 6px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.checkout-box {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.checkout-box h3 {
+  margin: 0 0 12px;
+}
+
+.checkout-actions {
+  display: grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.order-success {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.success-badge {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  font-size: 1.8rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+}
+
+.order-success textarea {
+  width: 100%;
+  margin: 10px 0 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  text-align: left;
+}
+
+/* ---------- Forms ---------- */
+.form-stack {
+  display: grid;
+  gap: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 560px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field.full {
+  grid-column: 1 / -1;
+}
+
+.split-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.field input,
+.field select,
+.field textarea,
+.input-compact,
+#salesPaste,
+.order-success textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 0.9rem;
+}
+
+.field input::placeholder,
+.field textarea::placeholder,
+#salesPaste::placeholder {
+  color: var(--ink-soft);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus,
+.input-compact:focus,
+#salesPaste:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.checkbox-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 6px;
+}
+
+.checkbox-inline input {
+  width: auto;
+  accent-color: var(--accent);
+}
+
+.form-error {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  color: var(--danger);
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
+/* ---------- Order History ---------- */
+.order-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 10px;
+  background: var(--surface);
+}
+
+.order-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.order-card ul {
+  margin: 6px 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+}
+
+/* ---------- Admin Panel ---------- */
+.admin-status-pill {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: var(--surface-alt);
+  color: var(--ink-muted);
+  vertical-align: middle;
+}
+
+.admin-status-pill.is-synced {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.admin-status-pill.is-dirty {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 16px 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: var(--bg);
+}
+
+.admin-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-btn {
+  border: 0;
+  background: none;
+  padding: 10px 14px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  border-bottom: 2.5px solid transparent;
+  white-space: nowrap;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.admin-body {
+  background: var(--bg);
+}
+
+.status-banner {
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.status-banner.is-success {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.status-banner.is-error {
+  background: var(--danger-soft);
+  border-color: rgba(251, 113, 133, 0.45);
+  color: var(--danger);
+}
+
+.dash-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+@media (min-width: 680px) {
+  .dash-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 16px;
+}
+
+.stat-card span {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+.stat-card strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.admin-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+.admin-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+}
+
+.card-head-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.card-head-inline h3 {
+  margin: 0;
+}
+
+.input-compact {
+  max-width: 260px;
+}
+
+.admin-list {
+  display: grid;
+  gap: 8px;
+}
+
+.admin-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+}
+
+.admin-item img,
+.admin-item .img-fallback {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.admin-item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.admin-item-info strong {
+  display: block;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-item-info small {
+  color: var(--ink-muted);
+  font-size: 0.78rem;
+}
+
+.admin-item-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.photo-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.photo-thumb {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+}
+
+.photo-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-thumb button {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 20px;
+  height: 20px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(5, 17, 12, 0.85);
+  color: #fff;
+  font-size: 0.8rem;
+  line-height: 1;
+  padding: 0;
+}
+
+.low-stock-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.85rem;
+}
+
+.low-stock-row:last-child {
+  border-bottom: 0;
+}
+
+.pill-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+.pill-danger {
+  background: var(--danger-soft);
+  color: var(--danger);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  font-size: 0.74rem;
+}
+
+</style>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -749,8 +3330,1933 @@
     </div>
   </dialog>
 
-  <script src="js/default-data.js"></script>
-  <script src="js/app.js"></script>
-  <script src="js/admin.js"></script>
+<script>
+/* Data bawaan sebagai cadangan ketika products.json belum ada atau dibuka via file:// */
+(function () {
+  const W = 'https://commons.wikimedia.org/wiki/';
+  const wikiImg = (name) => W + 'Special:FilePath/' + encodeURIComponent(name) + '?width=600';
+
+  const sampleItems = [
+    ['Nike Air Force 1', 'Sneaker Pria', 1549000, 1799000, 'Nike Air Force 1.jpg', 'Baru'],
+    ['Nike Air Force 1 Klasik', 'Sneaker Wanita', 1549000, 0, 'Air Force 1.JPG', 'Baru'],
+    ['Nike Air Force 1 Putih', 'Sneaker Pria', 1599000, 1899000, 'Nike air Force 1 white on white.jpg', 'Terlaris'],
+    ['Nike Air Force 1 Low Flax', 'Sneaker Wanita', 1699000, 0, 'Nike Air Force 1 Low Flax 2019.jpg', 'Hot'],
+    ['Nike Air Force 1 Hi Just Don', 'Basket', 3499000, 3999000, 'Nike Air Force 1 Hi Just Don.jpg', 'Sale'],
+    ['Adidas Superstar', 'Sneaker Wanita', 1500000, 0, 'Adidas Superstar shoes pair.jpg', ''],
+    ['Adidas Superstar Single', 'Sneaker Pria', 1500000, 1750000, 'Adidas Superstar.JPG', 'Sale'],
+    ['Adidas Superstar II', 'Sneaker Wanita', 1400000, 0, 'AdidasSuperstarII.jpg', ''],
+    ['Adidas Superstar Junior', 'Sepatu Anak', 900000, 1150000, 'Adidas Junior Superstar.jpg', 'Sale']
+  ];
+
+  window.DEFAULT_STORE_DATA = {
+    wa: '62887435377117',
+    eyebrow: 'Koleksi Terbaru',
+    info: 'Kirim via J&T Express ke seluruh Indonesia • Pesan cepat lewat WhatsApp',
+    diskon: '',
+    promo: 'Gratis kaos kaki untuk pembelian minimal 2 pasang! Tanya stok lewat WhatsApp.',
+    kotaAsal: 'Banjarmasin',
+    ig: '',
+    tiktok: '',
+    marketplace: '',
+    kebijakanRetur: 'Pengajuan tukar ukuran atau retur dapat dilakukan maksimal 2×24 jam sejak paket diterima dengan syarat: wajib menyertakan video unboxing tanpa jeda, sepatu belum dipakai, dan tag/box lengkap. Hubungi admin via WhatsApp untuk proses lebih cepat.',
+    testimoni: [
+      { nama: 'Rina', kota: 'Banjarmasin', rating: 5, pesan: 'Contoh testimoni: Sepatu sesuai foto, jahitan rapi, dan admin fast response di WhatsApp.' },
+      { nama: 'Fajar', kota: 'Banjarbaru', rating: 5, pesan: 'Contoh testimoni: Packing aman pakai box, pengiriman J&T cepat sampai.' },
+      { nama: 'Dina', kota: 'Martapura', rating: 5, pesan: 'Contoh testimoni: Harga bersahabat, dibantu pilih ukuran yang pas. Ganti dengan ulasan pelanggan asli Anda di Panel Admin.' }
+    ],
+    tentang: 'Toko sepatu pilihan dengan harga bersahabat. Pesan mudah lewat WhatsApp, pengiriman aman menggunakan J&T Express.\n\nJam operasional: Setiap hari 09.00 - 21.00 WITA.',
+    banner: 'foto/og-banner.jpg',
+    produk: sampleItems.map(([nama, kategori, harga, lama, file, label], i) => ({
+      id: 'contoh' + i,
+      sku: 'AIS-' + String(i + 1).padStart(3, '0'),
+      nama,
+      kategori,
+      harga,
+      lama,
+      berat: 1000,
+      ukuran: nama.includes('Junior') ? '35:2,36:3,37:2,38:1' : '38:2,39:3,40:4,41:3,42:2,43:1',
+      label,
+      merek: nama.split(' ')[0],
+      warna: 'Sesuai foto (contoh)',
+      bahan: 'Kulit / sintetis (contoh, periksa)',
+      kondisi: 'Baru (contoh)',
+      untuk: nama.includes('Junior') ? 'Anak' : 'Pria & Wanita (Unisex)',
+      isi: 'Sepasang sepatu + box (contoh)',
+      detail: 'Contoh produk katalog. Ganti nama, harga, foto, dan stok melalui Panel Admin sesuai barang toko Anda.',
+      foto: wikiImg(file),
+      fotos: [wikiImg(file)],
+      sumber: W + 'File:' + encodeURIComponent(file.replaceAll(' ', '_'))
+    }))
+  };
+})();
+
+</script>
+<script>
+/* ==========================================================================
+   Acil Idang Store — Storefront App Logic
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const DEFAULT_WA = '62887435377117';
+  const INFO_FIELDS = [
+    ['merek', 'Merek'],
+    ['warna', 'Warna'],
+    ['bahan', 'Bahan'],
+    ['kondisi', 'Kondisi'],
+    ['untuk', 'Untuk'],
+    ['isi', 'Isi paket']
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const rp = (n) => 'Rp' + Number(n || 0).toLocaleString('id-ID');
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) =>
+      ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+    );
+
+  const safeJsonParse = (raw, fallback) => {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed ?? fallback;
+    } catch {
+      return fallback;
+    }
+  };
+
+  const formatWeight = (grams) => {
+    const g = Math.max(0, Number(grams) || 0);
+    if (g >= 1000) {
+      const kg = (g / 1000).toFixed(g % 1000 === 0 ? 0 : 1).replace('.', ',');
+      const billable = Math.ceil(g / 1000);
+      return billable !== g / 1000
+        ? `${kg} kg (estimasi tarif ${billable} kg)`
+        : `${kg} kg (${g.toLocaleString('id-ID')} g)`;
+    }
+    return g > 0 ? `${g.toLocaleString('id-ID')} g (estimasi tarif 1 kg)` : '0 g';
+  };
+
+  const getStoreData = () => state.data;
+  const setStoreData = (next) => {
+    state.data = normalizeStoreData(next);
+    render();
+  };
+
+  function normalizeStoreData(raw) {
+    const base = window.DEFAULT_STORE_DATA || { wa: DEFAULT_WA, produk: [] };
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const produk = Array.isArray(src.produk)
+      ? src.produk.map((p, idx) => ({
+          ...p,
+          id: String(p.id || 'item-' + idx),
+          sku: String(p.sku || '').trim(),
+          nama: String(p.nama || 'Tanpa Nama'),
+          harga: Number(p.harga) || 0,
+          lama: Number(p.lama) || 0,
+          berat: Math.max(1, Number(p.berat) || 1000),
+          kategori: String(p.kategori || '').trim(),
+          label: String(p.label || '').trim(),
+          ukuran: String(p.ukuran || '').trim(),
+          detail: String(p.detail || ''),
+          fotos: Array.isArray(p.fotos) && p.fotos.length
+            ? p.fotos.filter(Boolean).slice(0, 10)
+            : p.foto
+              ? [p.foto]
+              : [],
+          foto: (Array.isArray(p.fotos) && p.fotos[0]) || p.foto || ''
+        }))
+      : [];
+
+    return {
+      wa: String(src.wa || base.wa || DEFAULT_WA).replace(/\D/g, '').replace(/^0/, '62'),
+      eyebrow: src.eyebrow !== undefined ? src.eyebrow : base.eyebrow || 'Koleksi Terbaru',
+      info: src.info !== undefined ? src.info : base.info || '',
+      diskon: src.diskon !== undefined ? String(src.diskon) : '',
+      promo: src.promo !== undefined ? src.promo : '',
+      kotaAsal: src.kotaAsal !== undefined ? String(src.kotaAsal) : base.kotaAsal || 'Indonesia',
+      ig: src.ig !== undefined ? String(src.ig) : '',
+      tiktok: src.tiktok !== undefined ? String(src.tiktok) : '',
+      marketplace: src.marketplace !== undefined ? String(src.marketplace) : '',
+      kebijakanRetur: src.kebijakanRetur !== undefined ? String(src.kebijakanRetur) : base.kebijakanRetur || '',
+      testimoni: Array.isArray(src.testimoni) ? src.testimoni : Array.isArray(base.testimoni) ? base.testimoni : [],
+      tentang: src.tentang !== undefined ? src.tentang : base.tentang || '',
+      banner: src.banner !== undefined ? src.banner : '',
+      produk
+    };
+  }
+
+  const state = {
+    data: normalizeStoreData(window.DEFAULT_STORE_DATA),
+    cart: safeJsonParse(localStorage.getItem('cart'), {}),
+    favs: safeJsonParse(localStorage.getItem('suka'), []),
+    selectedSize: {},
+    category: 'Semua',
+    brand: '',
+    size: '',
+    sort: 'featured',
+    onlyFav: false,
+    onlySale: false,
+    search: '',
+    activeProductId: null
+  };
+
+  if (!Array.isArray(state.favs)) state.favs = [];
+  if (!state.cart || typeof state.cart !== 'object') state.cart = {};
+
+  function skuOf(p) {
+    return (p.sku || 'AIS-' + String(p.id).slice(-6)).toUpperCase();
+  }
+
+  function photosOf(p) {
+    return (p.fotos?.length ? p.fotos : p.foto ? [p.foto] : []).slice(0, 10);
+  }
+
+  function discountPercent(p) {
+    if (!p.lama || p.lama <= p.harga) return 0;
+    return Math.round(((p.lama - p.harga) / p.lama) * 100);
+  }
+
+  function parseSizes(p) {
+    return String(p.ukuran || '')
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .map((item) => {
+        const [u, stokRaw] = item.split(':');
+        return {
+          u: String(u || '').trim(),
+          stok: stokRaw === undefined || stokRaw.trim() === '' ? Infinity : Math.max(0, Number(stokRaw) || 0)
+        };
+      })
+      .filter((x) => x.u);
+  }
+
+  function totalStock(p) {
+    const sizes = parseSizes(p);
+    if (!sizes.length) return Infinity;
+    if (sizes.some((s) => s.stok === Infinity)) return Infinity;
+    return sizes.reduce((acc, s) => acc + s.stok, 0);
+  }
+
+  function toast(message, type = 'default') {
+    const stack = $('toastStack');
+    if (!stack) return;
+    const el = document.createElement('div');
+    el.className = 'toast' + (type === 'error' ? ' is-error' : type === 'success' ? ' is-success' : '');
+    el.textContent = message;
+    stack.appendChild(el);
+    setTimeout(() => {
+      el.style.opacity = '0';
+      el.style.transition = 'opacity 0.2s ease';
+      setTimeout(() => el.remove(), 220);
+    }, 2600);
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem('cart', JSON.stringify(state.cart));
+    } catch {
+      /* abaikan quota error */
+    }
+  }
+
+  function saveFavs() {
+    try {
+      localStorage.setItem('suka', JSON.stringify(state.favs));
+    } catch {
+      /* abaikan quota error */
+    }
+  }
+
+  function toggleFav(id) {
+    const existed = state.favs.includes(id);
+    state.favs = existed ? state.favs.filter((x) => x !== id) : [...state.favs, id];
+    saveFavs();
+    render();
+    toast(existed ? 'Dihapus dari favorit.' : 'Ditambahkan ke favorit.');
+  }
+
+  function computeCart() {
+    let sub = 0;
+    let grams = 0;
+    let qty = 0;
+    const items = [];
+
+    for (const [key, qRaw] of Object.entries(state.cart)) {
+      const q = Number(qRaw) || 0;
+      if (q <= 0) continue;
+      const [id, size] = key.split('|');
+      const p = state.data.produk.find((x) => x.id === id);
+      if (!p) continue;
+      sub += q * p.harga;
+      grams += q * p.berat;
+      qty += q;
+      items.push({ ...p, q, key, size: size || '', displayName: p.nama + (size ? ` (Ukuran ${size})` : '') });
+    }
+
+    return { sub, grams, qty, items };
+  }
+
+  function updateCartItem(key, delta) {
+    const [id, size] = key.split('|');
+    const p = state.data.produk.find((x) => x.id === id);
+    if (!p) return false;
+    const sizeInfo = size ? parseSizes(p).find((s) => s.u === size) : null;
+    const nextQty = Math.max(0, (Number(state.cart[key]) || 0) + delta);
+
+    if (delta > 0 && sizeInfo && nextQty > sizeInfo.stok) {
+      toast(`Stok ukuran ${size} tinggal ${sizeInfo.stok} pasang.`, 'error');
+      return false;
+    }
+
+    if (nextQty === 0) {
+      delete state.cart[key];
+    } else {
+      state.cart[key] = nextQty;
+    }
+    saveCart();
+    render();
+    return true;
+  }
+
+  function restoreLastCart() {
+    const last = safeJsonParse(localStorage.getItem('terakhir'), null);
+    if (!last || typeof last !== 'object') return;
+    state.cart = last;
+    saveCart();
+    render();
+    toast('Pesanan terakhir berhasil dikembalikan ke keranjang.', 'success');
+  }
+
+  function getFilteredProducts() {
+    const q = state.search.trim().toLowerCase();
+    const list = state.data.produk.filter((p) => {
+      if (state.onlyFav && !state.favs.includes(p.id)) return false;
+      if (state.onlySale && p.label !== 'Sale' && discountPercent(p) <= 0) return false;
+      if (state.category !== 'Semua' && p.kategori !== state.category) return false;
+      if (state.brand && (p.merek || '').toLowerCase() !== state.brand.toLowerCase()) return false;
+      if (state.size) {
+        const hasReadySize = parseSizes(p).some((s) => s.u === state.size && s.stok > 0);
+        if (!hasReadySize) return false;
+      }
+      if (q) {
+        const hay = `${p.nama} ${p.merek || ''} ${p.kategori || ''} ${skuOf(p)} ${p.warna || ''}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    const sorted = [...list];
+    switch (state.sort) {
+      case 'price-asc':
+        sorted.sort((a, b) => a.harga - b.harga);
+        break;
+      case 'price-desc':
+        sorted.sort((a, b) => b.harga - a.harga);
+        break;
+      case 'discount':
+        sorted.sort((a, b) => discountPercent(b) - discountPercent(a));
+        break;
+      case 'name':
+        sorted.sort((a, b) => a.nama.localeCompare(b.nama, 'id'));
+        break;
+      default:
+        break;
+    }
+    return sorted;
+  }
+
+  function imgMarkup(src, alt, extraClass = '') {
+    if (!src) return `<div class="img-fallback ${extraClass}">Foto segera hadir</div>`;
+    return `<img src="${esc(src)}" alt="${esc(alt)}" loading="lazy" class="${extraClass}" data-fallback="1">`;
+  }
+
+  function attachImgFallbacks(root) {
+    root.querySelectorAll('img[data-fallback]').forEach((img) => {
+      if (img.dataset.boundFallback) return;
+      img.dataset.boundFallback = '1';
+      img.addEventListener('error', () => {
+        const fallback = document.createElement('div');
+        fallback.className = 'img-fallback';
+        fallback.textContent = 'Foto tidak tersedia';
+        img.replaceWith(fallback);
+      });
+    });
+  }
+
+  function renderHeaderAndHero() {
+    const d = state.data;
+    const waUrl = d.wa ? `https://wa.me/${d.wa}` : '#';
+    $('topInfo').textContent = d.info || '';
+    $('topInfoWrap').hidden = !d.info;
+    $('navWa').href = waUrl;
+    $('heroWa').href = waUrl;
+    $('footerWa').href = waUrl;
+    $('floatingWa').href = waUrl;
+    $('heroEyebrow').textContent = d.eyebrow || 'Koleksi Terbaru';
+    $('heroEyebrow').hidden = !d.eyebrow;
+
+    const origin = d.kotaAsal || 'Indonesia';
+    $('faqOriginCity').textContent = origin;
+    $('footerOrigin').textContent = origin;
+    $('cartOrigin').textContent = origin;
+
+    if (d.kebijakanRetur) {
+      $('faqReturnPolicy').textContent = d.kebijakanRetur;
+    }
+
+    const socials = [
+      { label: 'Instagram', url: normalizeSocialUrl(d.ig, 'https://instagram.com/') },
+      { label: 'TikTok', url: normalizeSocialUrl(d.tiktok, 'https://tiktok.com/@') },
+      { label: 'Marketplace', url: normalizeSocialUrl(d.marketplace, 'https://') }
+    ].filter((s) => s.url);
+
+    const socialBox = $('footerSocials');
+    socialBox.hidden = socials.length === 0;
+    socialBox.innerHTML = socials
+      .map((s) => `<a class="social-pill" href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)} ↗</a>`)
+      .join('');
+
+    const testiList = Array.isArray(d.testimoni) ? d.testimoni.filter((t) => t && t.pesan) : [];
+    $('testimoni').hidden = testiList.length === 0;
+    $('testimonialsGrid').innerHTML = testiList
+      .map((t) => {
+        const stars = Math.min(5, Math.max(1, Number(t.rating) || 5));
+        return `
+          <article class="testimonial-card">
+            <div class="testimonial-stars" aria-label="${stars} dari 5 bintang">${'★'.repeat(stars)}${'☆'.repeat(5 - stars)}</div>
+            <p class="testimonial-text">"${esc(t.pesan)}"</p>
+            <div class="testimonial-author">
+              <strong>${esc(t.nama || 'Pelanggan')}</strong>
+              <span>${esc(t.kota || '')}</span>
+            </div>
+          </article>`;
+      })
+      .join('');
+
+    const diskon = String(d.diskon || '').replace(/\D/g, '');
+    $('heroTitle').innerHTML = diskon
+      ? `Diskon Spesial<br>Hingga <span class="accent-script">${esc(diskon)}%</span>`
+      : `Sepatu Keren,<br>Harga <span class="accent-script">Bersahabat.</span>`;
+
+    $('promoText').textContent = d.promo || '';
+    $('promoWrap').hidden = !d.promo;
+
+    const banner = $('heroBanner');
+    const placeholder = $('heroPlaceholder');
+    if (d.banner) {
+      banner.src = d.banner;
+      banner.hidden = false;
+      placeholder.hidden = true;
+      banner.onerror = () => {
+        banner.hidden = true;
+        placeholder.hidden = false;
+      };
+    } else {
+      banner.hidden = true;
+      placeholder.hidden = false;
+    }
+
+    $('footerAbout').textContent =
+      d.tentang || 'Toko sepatu pilihan dengan harga bersahabat. Pesan mudah lewat WhatsApp, kirim via J&T Express.';
+    $('yearNow').textContent = String(new Date().getFullYear());
+  }
+
+  function normalizeSocialUrl(raw, prefix) {
+    const val = String(raw || '').trim();
+    if (!val) return '';
+    if (/^https?:\/\//i.test(val)) return val;
+    const clean = val.replace(/^@/, '');
+    return prefix + clean;
+  }
+
+  function loadSavedAddressIntoForm() {
+    const saved = safeJsonParse(localStorage.getItem('alamat_terakhir'), null);
+    const f = $('checkoutForm');
+    if (!saved || typeof saved !== 'object' || !f) {
+      $('savedAddressNote').hidden = true;
+      $('btnClearSavedAddress').hidden = true;
+      return;
+    }
+    let filled = false;
+    ['nama', 'hp', 'jalan', 'no', 'rt', 'rw', 'kec', 'kota', 'prov', 'patokan'].forEach((k) => {
+      if (saved[k] && f.elements[k] && !f.elements[k].value) {
+        f.elements[k].value = saved[k];
+        filled = true;
+      } else if (saved[k] && f.elements[k]?.value) {
+        filled = true;
+      }
+    });
+    $('savedAddressNote').hidden = !filled;
+    $('btnClearSavedAddress').hidden = !filled;
+  }
+
+  function saveAddressFromForm(f) {
+    const addr = {};
+    ['nama', 'hp', 'jalan', 'no', 'rt', 'rw', 'kec', 'kota', 'prov', 'patokan'].forEach((k) => {
+      if (f.elements[k]) addr[k] = f.elements[k].value.trim();
+    });
+    try {
+      localStorage.setItem('alamat_terakhir', JSON.stringify(addr));
+    } catch {
+      /* abaikan quota error */
+    }
+  }
+
+  function renderFilters() {
+    const products = state.data.produk;
+    const categories = ['Semua', ...new Set(products.map((p) => p.kategori).filter(Boolean))];
+    if (!categories.includes(state.category)) state.category = 'Semua';
+
+    $('categoryBar').innerHTML = categories
+      .map((cat) => {
+        const sample = cat !== 'Semua' ? products.find((p) => p.kategori === cat && p.foto)?.foto : '';
+        const icon = sample
+          ? `<img src="${esc(sample)}" alt="" data-fallback="1">`
+          : `<span class="cat-icon" aria-hidden="true">${cat === 'Semua' ? '★' : esc(cat.charAt(0).toUpperCase())}</span>`;
+        const active = !state.onlyFav && !state.onlySale && state.category === cat;
+        return `<button type="button" role="tab" aria-selected="${active}" class="cat-btn${active ? ' active' : ''}" data-cat="${esc(cat)}">${icon}<span>${esc(cat)}</span></button>`;
+      })
+      .join('');
+    attachImgFallbacks($('categoryBar'));
+
+    const allSizes = [...new Set(products.flatMap((p) => parseSizes(p).filter((s) => s.stok > 0).map((s) => s.u)))].sort(
+      (a, b) => (Number(a) || 999) - (Number(b) || 999) || a.localeCompare(b, 'id')
+    );
+    if (state.size && !allSizes.includes(state.size)) state.size = '';
+    $('sizeFilter').innerHTML =
+      `<option value="">Semua ukuran</option>` +
+      allSizes.map((s) => `<option value="${esc(s)}"${s === state.size ? ' selected' : ''}>Ukuran ${esc(s)}</option>`).join('');
+
+    const brands = [...new Set(products.map((p) => (p.merek || '').trim()).filter(Boolean))].sort((a, b) =>
+      a.localeCompare(b, 'id')
+    );
+    const brandSel = $('brandFilter');
+    brandSel.innerHTML =
+      `<option value="">Semua merek</option>` +
+      brands.map((b) => `<option value="${esc(b)}"${b === state.brand ? ' selected' : ''}>${esc(b)}</option>`).join('');
+
+    const chips = [];
+    if (state.onlyFav) chips.push({ type: 'fav', label: 'Favorit saja ×' });
+    if (state.onlySale) chips.push({ type: 'sale', label: 'Promo / Diskon ×' });
+    if (state.category !== 'Semua') chips.push({ type: 'cat', label: `${state.category} ×` });
+    if (state.size) chips.push({ type: 'size', label: `Ukuran: ${state.size} ×` });
+    if (state.brand) chips.push({ type: 'brand', label: `Merek: ${state.brand} ×` });
+    if (state.search.trim()) chips.push({ type: 'search', label: `"${state.search.trim()}" ×` });
+
+    $('activeFilters').innerHTML = chips
+      .map((c) => `<button type="button" class="filter-chip" data-clear="${c.type}">${esc(c.label)}</button>`)
+      .join('');
+
+    $('clearSearch').hidden = !state.search;
+    $('sortSelect').value = state.sort;
+  }
+
+  function renderCatalog() {
+    const items = getFilteredProducts();
+    const heading = state.onlyFav ? 'Produk Favorit' : state.onlySale ? 'Koleksi Promo & Diskon' : 'Koleksi Sepatu';
+    $('catalogHeading').textContent = heading;
+    $('resultCount').textContent = `Menampilkan ${items.length} dari ${state.data.produk.length} produk`;
+
+    const grid = $('catalogGrid');
+    if (!items.length) {
+      grid.innerHTML = `
+        <div class="empty-state">
+          <h3>${state.onlyFav ? 'Belum ada produk favorit' : 'Sepatu tidak ditemukan'}</h3>
+          <p>${state.onlyFav ? 'Tekan ikon hati pada produk untuk menyimpannya di sini.' : 'Coba ubah kata kunci pencarian atau hapus filter yang aktif.'}</p>
+          <button type="button" class="btn btn-dark btn-sm" data-reset-all="1">Tampilkan Semua Produk</button>
+        </div>`;
+      return;
+    }
+
+    grid.innerHTML = items
+      .map((p) => {
+        const disc = discountPercent(p);
+        const stockTotal = totalStock(p);
+        const soldOut = stockTotal === 0;
+        const isFav = state.favs.includes(p.id);
+        const sizes = parseSizes(p);
+        const availableSizes = sizes.filter((s) => s.stok > 0).map((s) => s.u);
+        const labelClass = p.label ? 'is-' + p.label.toLowerCase() : '';
+
+        return `
+          <article class="product-card" data-product-id="${esc(p.id)}" tabindex="0" aria-label="${esc(p.nama)}">
+            <div class="product-thumb">
+              ${imgMarkup(p.foto, p.nama)}
+              <div class="badge-stack">
+                ${soldOut ? '<span class="badge badge-soldout">Habis</span>' : ''}
+                ${!soldOut && p.label ? `<span class="badge badge-label ${esc(labelClass)}">${esc(p.label)}</span>` : ''}
+                ${!soldOut && disc > 0 ? `<span class="badge badge-discount">-${disc}%</span>` : ''}
+              </div>
+              <button type="button" class="fav-btn${isFav ? ' is-fav' : ''}" data-fav-id="${esc(p.id)}" aria-label="${isFav ? 'Hapus dari favorit' : 'Simpan ke favorit'}" aria-pressed="${isFav}">
+                ${isFav ? '♥' : '♡'}
+              </button>
+            </div>
+            <div class="product-info">
+              <div class="product-meta">
+                <span>${esc(p.merek || p.kategori || 'Sepatu')}</span>
+                <span>${esc(skuOf(p))}</span>
+              </div>
+              <h3 class="product-title">${esc(p.nama)}</h3>
+              <div class="product-price">
+                <span class="price-now">${rp(p.harga)}</span>
+                ${disc > 0 ? `<span class="price-old">${rp(p.lama)}</span>` : ''}
+              </div>
+              <div class="product-sizes-hint">
+                ${soldOut ? 'Stok sementara habis' : availableSizes.length ? 'Ukuran: ' + esc(availableSizes.slice(0, 5).join(', ')) + (availableSizes.length > 5 ? '…' : '') : 'Tanyakan ukuran ke admin'}
+              </div>
+            </div>
+          </article>`;
+      })
+      .join('');
+
+    attachImgFallbacks(grid);
+  }
+
+  function renderCart() {
+    const h = computeCart();
+    $('cartCount').textContent = String(h.qty);
+    $('mobileCartCount').textContent = String(h.qty);
+    $('mobileCartCount').hidden = h.qty === 0;
+    $('favCount').textContent = String(state.favs.length);
+    $('favCount').hidden = state.favs.length === 0;
+
+    const floating = $('floatingCheckout');
+    floating.hidden = h.qty === 0;
+    floating.textContent = `Checkout (${h.qty}) • ${rp(h.sub)}`;
+
+    const cartItems = $('cartItems');
+    if (!$('orderSuccess').hidden) {
+      cartItems.innerHTML = '';
+      $('cartSummary').hidden = true;
+      $('checkoutBox').hidden = true;
+      return;
+    }
+
+    if (!h.items.length) {
+      const hasLast = Boolean(localStorage.getItem('terakhir'));
+      cartItems.innerHTML = `
+        <div class="empty-state">
+          <h3>Keranjang masih kosong</h3>
+          <p>Pilih sepatu favoritmu dari katalog untuk mulai berbelanja.</p>
+          ${hasLast ? '<button type="button" class="btn btn-outline btn-sm" id="btnRestoreCart">Kembalikan Pesanan Terakhir</button>' : ''}
+        </div>`;
+      $('cartSummary').hidden = true;
+      $('checkoutBox').hidden = true;
+      return;
+    }
+
+    cartItems.innerHTML = h.items
+      .map(
+        (item) => `
+        <div class="cart-item">
+          ${imgMarkup(item.foto, item.nama)}
+          <div>
+            <div class="cart-item-title">${esc(item.nama)}</div>
+            <div class="cart-item-meta">${item.size ? `Ukuran ${esc(item.size)} • ` : ''}${rp(item.harga)} / pasang</div>
+            <div class="cart-item-foot">
+              <div class="qty-control">
+                <button type="button" data-cart-key="${esc(item.key)}" data-delta="-1" aria-label="Kurangi jumlah">−</button>
+                <span>${item.q}</span>
+                <button type="button" data-cart-key="${esc(item.key)}" data-delta="1" aria-label="Tambah jumlah">+</button>
+              </div>
+              <strong>${rp(item.q * item.harga)}</strong>
+              <button type="button" class="cart-remove" data-cart-key="${esc(item.key)}" data-delta="-999">Hapus</button>
+            </div>
+          </div>
+        </div>`
+      )
+      .join('');
+    attachImgFallbacks(cartItems);
+
+    $('sumQty').textContent = `${h.qty} pasang`;
+    $('sumWeight').textContent = formatWeight(h.grams);
+    $('sumTotal').textContent = rp(h.sub);
+    $('cartSummary').hidden = !$('orderSuccess').hidden;
+    $('btnShowCheckout').hidden = !$('checkoutBox').hidden;
+  }
+
+  function render() {
+    renderHeaderAndHero();
+    renderFilters();
+    renderCatalog();
+    renderCart();
+    if (typeof window.onStoreRender === 'function') {
+      window.onStoreRender();
+    }
+  }
+
+  function openProductDetail(productId) {
+    const p = state.data.produk.find((x) => x.id === productId);
+    if (!p) return;
+    state.activeProductId = p.id;
+
+    const photos = photosOf(p);
+    const sizes = parseSizes(p);
+    const disc = discountPercent(p);
+    const soldOut = totalStock(p) === 0;
+    const picked = state.selectedSize[p.id] || '';
+    const isFav = state.favs.includes(p.id);
+
+    const galleryHtml = photos.length
+      ? `
+        <div>
+          <div class="gallery-track" id="galleryTrack">
+            ${photos.map((src, i) => `<img src="${esc(src)}" alt="${esc(p.nama)} foto ${i + 1}" data-fallback="1">`).join('')}
+          </div>
+          ${photos.length > 1 ? `<p class="gallery-counter"><span id="galleryIndex">1</span> / ${photos.length}</p>` : ''}
+          ${
+            photos.length > 1
+              ? `<div class="gallery-thumbs">${photos
+                  .map(
+                    (src, i) =>
+                      `<button type="button" class="${i === 0 ? 'active' : ''}" data-slide="${i}" aria-label="Lihat foto ${i + 1}"><img src="${esc(src)}" alt="" data-fallback="1"></button>`
+                  )
+                  .join('')}</div>`
+              : ''
+          }
+        </div>`
+      : `<div class="img-fallback" style="aspect-ratio:1/1;border-radius:16px">Foto produk belum tersedia</div>`;
+
+    const sizePickerHtml = sizes.length
+      ? `
+        <div class="size-picker">
+          <div class="size-picker-label">
+            <span>Pilih Ukuran</span>
+            <a href="#panduan-ukuran" class="muted small" data-close-jump="detailDlg">Panduan ukuran</a>
+          </div>
+          <div class="size-chips" id="detailSizeChips">
+            ${sizes
+              .map(
+                (s) =>
+                  `<button type="button" class="size-chip${picked === s.u && s.stok > 0 ? ' active' : ''}" data-size="${esc(s.u)}" ${s.stok <= 0 ? 'disabled' : ''}>${esc(s.u)}${s.stok === Infinity ? '' : s.stok > 0 ? ` <small>(${s.stok})</small>` : ' (habis)'}</button>`
+              )
+              .join('')}
+          </div>
+        </div>`
+      : '';
+
+    const specs = [
+      ['Kategori', p.kategori || '-'],
+      ['Berat', formatWeight(p.berat)],
+      ...INFO_FIELDS.map(([k, label]) => [label, p[k] || '-']),
+      ['Ekspedisi', 'J&T Express (ongkir via WA)']
+    ];
+
+    $('detailBody').innerHTML = `
+      <div class="detail-grid">
+        ${galleryHtml}
+        <div>
+          <div class="detail-sku">SKU: ${esc(skuOf(p))}</div>
+          <h2 class="detail-title">${esc(p.nama)}</h2>
+          <div class="detail-price">
+            <span class="price-now">${rp(p.harga)}</span>
+            ${disc > 0 ? `<span class="price-old">${rp(p.lama)}</span><span class="badge badge-discount">Hemat ${disc}%</span>` : ''}
+          </div>
+
+          ${sizePickerHtml}
+
+          <div class="detail-actions">
+            <button type="button" class="btn btn-primary" id="btnAddToCart" ${soldOut ? 'disabled' : ''}>${soldOut ? 'Stok Habis' : '+ Keranjang'}</button>
+            <button type="button" class="btn btn-dark" id="btnBuyNow" ${soldOut ? 'disabled' : ''}>Beli Sekarang</button>
+          </div>
+          <button type="button" class="btn btn-outline btn-block btn-sm" id="btnDetailFav" style="margin-bottom:16px">
+            ${isFav ? '♥ Tersimpan di Favorit' : '♡ Simpan ke Favorit'}
+          </button>
+
+          <div class="spec-table">
+            ${specs.map(([k, v]) => `<div class="spec-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join('')}
+          </div>
+
+          <p class="detail-desc">${esc(p.detail || 'Belum ada deskripsi tambahan. Hubungi admin via WhatsApp jika ada pertanyaan.')}</p>
+          ${p.sumber ? `<p class="muted small" style="margin-top:10px"><a href="${esc(p.sumber)}" target="_blank" rel="noopener">Sumber &amp; lisensi foto</a></p>` : ''}
+        </div>
+      </div>`;
+
+    attachImgFallbacks($('detailBody'));
+
+    const track = $('galleryTrack');
+    if (track && photos.length > 1) {
+      const idxEl = $('galleryIndex');
+      const thumbs = $('detailBody').querySelectorAll('[data-slide]');
+      const syncActive = (index) => {
+        if (idxEl) idxEl.textContent = String(index + 1);
+        thumbs.forEach((btn, i) => btn.classList.toggle('active', i === index));
+      };
+      track.addEventListener('scroll', () => {
+        const index = Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+        syncActive(index);
+      });
+      thumbs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.slide) || 0;
+          track.scrollTo({ left: i * track.clientWidth, behavior: 'smooth' });
+          syncActive(i);
+        });
+      });
+    }
+
+    $('detailDlg').showModal();
+  }
+
+  function addCurrentProductToCart(buyNow) {
+    const p = state.data.produk.find((x) => x.id === state.activeProductId);
+    if (!p) return;
+    const sizes = parseSizes(p);
+    let chosen = '';
+    if (sizes.length) {
+      chosen = state.selectedSize[p.id] || '';
+      const valid = sizes.find((s) => s.u === chosen && s.stok > 0);
+      if (!valid) {
+        toast('Pilih ukuran yang tersedia terlebih dahulu.', 'error');
+        return;
+      }
+    }
+
+    const ok = updateCartItem(`${p.id}|${chosen}`, 1);
+    if (!ok) return;
+    toast(`${p.nama}${chosen ? ` (${chosen})` : ''} masuk ke keranjang.`, 'success');
+    $('detailDlg').close();
+
+      if (buyNow) {
+        $('orderSuccess').hidden = true;
+        $('checkoutBox').hidden = false;
+        loadSavedAddressIntoForm();
+        $('cartDlg').showModal();
+        renderCart();
+      }
+  }
+
+  function openOrdersDialog() {
+    const orders = safeJsonParse(localStorage.getItem('pesanan'), []);
+    $('ordersBody').innerHTML =
+      Array.isArray(orders) && orders.length
+        ? orders
+            .map(
+              (o) => `
+              <div class="order-card">
+                <div class="order-card-head">
+                  <strong>${esc(o.order)}</strong>
+                  <span class="muted small">${esc(o.tgl)}</span>
+                </div>
+                <ul>${(o.isi || []).map((line) => `<li>${esc(line)}</li>`).join('')}</ul>
+                <div class="summary-row" style="margin-bottom:4px">
+                  <span class="muted small">Subtotal (+ ongkir)</span>
+                  <strong>${rp(o.total)}</strong>
+                </div>
+                <div class="btn-row" style="margin-top:8px">
+                  ${o.waUrl ? `<a class="btn btn-outline btn-sm" href="${esc(o.waUrl)}" target="_blank" rel="noopener">Kirim Ulang ke WA</a>` : ''}
+                </div>
+              </div>`
+            )
+            .join('')
+        : '<div class="empty-state"><h3>Belum ada pesanan</h3><p>Riwayat pesanan dari perangkat ini akan muncul di sini setelah Anda checkout.</p></div>';
+    $('ordersDlg').showModal();
+  }
+
+  function resetAllFilters() {
+    state.category = 'Semua';
+    state.brand = '';
+    state.size = '';
+    state.onlyFav = false;
+    state.onlySale = false;
+    state.search = '';
+    $('searchInput').value = '';
+    render();
+  }
+
+  function setupBackdropClose(dialog) {
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+  }
+
+  function bindEvents() {
+    ['detailDlg', 'cartDlg', 'ordersDlg', 'loginDlg', 'adminDlg'].forEach((id) => {
+      const el = $(id);
+      if (el) setupBackdropClose(el);
+    });
+
+    document.addEventListener('click', (e) => {
+      const closeBtn = e.target.closest('[data-close]');
+      if (closeBtn) {
+        $(closeBtn.dataset.close)?.close();
+        return;
+      }
+
+      const jumpLink = e.target.closest('[data-close-jump]');
+      if (jumpLink) {
+        $(jumpLink.dataset.closeJump)?.close();
+        return;
+      }
+
+      const resetTrigger = e.target.closest('[data-filter-reset]');
+      if (resetTrigger) {
+        state.onlyFav = false;
+        state.onlySale = false;
+        state.category = 'Semua';
+        document.querySelectorAll('.nav-links a').forEach((a) => a.classList.remove('is-active'));
+        if (resetTrigger.matches('.nav-links a')) resetTrigger.classList.add('is-active');
+        render();
+        return;
+      }
+
+      const favBtn = e.target.closest('[data-fav-id]');
+      if (favBtn) {
+        e.stopPropagation();
+        toggleFav(favBtn.dataset.favId);
+        return;
+      }
+
+      const card = e.target.closest('[data-product-id]');
+      if (card) {
+        openProductDetail(card.dataset.productId);
+        return;
+      }
+
+      const catBtn = e.target.closest('[data-cat]');
+      if (catBtn) {
+        state.onlyFav = false;
+        state.onlySale = false;
+        state.category = catBtn.dataset.cat;
+        render();
+        return;
+      }
+
+      const clearChip = e.target.closest('[data-clear]');
+      if (clearChip) {
+        const type = clearChip.dataset.clear;
+        if (type === 'fav') state.onlyFav = false;
+        if (type === 'sale') state.onlySale = false;
+        if (type === 'cat') state.category = 'Semua';
+        if (type === 'size') state.size = '';
+        if (type === 'brand') state.brand = '';
+        if (type === 'search') {
+          state.search = '';
+          $('searchInput').value = '';
+        }
+        render();
+        return;
+      }
+
+      if (e.target.closest('[data-reset-all]')) {
+        resetAllFilters();
+        return;
+      }
+
+      const sizeChip = e.target.closest('#detailSizeChips [data-size]');
+      if (sizeChip && state.activeProductId) {
+        state.selectedSize[state.activeProductId] = sizeChip.dataset.size;
+        $('detailSizeChips')
+          .querySelectorAll('.size-chip')
+          .forEach((btn) => btn.classList.toggle('active', btn === sizeChip));
+        return;
+      }
+
+      const addBtn = e.target.closest('#btnAddToCart');
+      if (addBtn) {
+        addCurrentProductToCart(false);
+        return;
+      }
+      const buyBtn = e.target.closest('#btnBuyNow');
+      if (buyBtn) {
+        addCurrentProductToCart(true);
+        return;
+      }
+      const detailFavBtn = e.target.closest('#btnDetailFav');
+      if (detailFavBtn && state.activeProductId) {
+        toggleFav(state.activeProductId);
+        const nowFav = state.favs.includes(state.activeProductId);
+        detailFavBtn.textContent = nowFav ? '♥ Tersimpan di Favorit' : '♡ Simpan ke Favorit';
+        return;
+      }
+
+      const cartAct = e.target.closest('[data-cart-key]');
+      if (cartAct) {
+        updateCartItem(cartAct.dataset.cartKey, Number(cartAct.dataset.delta) || 0);
+        return;
+      }
+
+      if (e.target.closest('#btnRestoreCart')) {
+        restoreLastCart();
+      }
+    });
+
+    $('catalogGrid').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        const card = e.target.closest('[data-product-id]');
+        if (card && !e.target.closest('button')) {
+          e.preventDefault();
+          openProductDetail(card.dataset.productId);
+        }
+      }
+    });
+
+    $('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    $('clearSearch').addEventListener('click', () => {
+      state.search = '';
+      $('searchInput').value = '';
+      render();
+      $('searchInput').focus();
+    });
+
+    $('sizeFilter').addEventListener('change', (e) => {
+      state.size = e.target.value;
+      render();
+    });
+
+    $('brandFilter').addEventListener('change', (e) => {
+      state.brand = e.target.value;
+      render();
+    });
+
+    $('sortSelect').addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      render();
+    });
+
+    $('navDiskon').addEventListener('click', () => {
+      state.onlyFav = false;
+      state.onlySale = true;
+      state.category = 'Semua';
+      document.querySelectorAll('.nav-links a').forEach((a) => a.classList.remove('is-active'));
+      $('navDiskon').classList.add('is-active');
+      render();
+    });
+
+    $('promoCta').addEventListener('click', () => {
+      state.onlyFav = false;
+      state.onlySale = true;
+      state.category = 'Semua';
+      render();
+    });
+
+    $('btnNavFav').addEventListener('click', () => {
+      state.onlyFav = !state.onlyFav;
+      state.onlySale = false;
+      render();
+      $('produk').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    $('btnOpenCart').addEventListener('click', () => {
+      $('orderSuccess').hidden = true;
+      renderCart();
+      $('cartDlg').showModal();
+    });
+
+    $('floatingCheckout').addEventListener('click', () => {
+      $('orderSuccess').hidden = true;
+      $('checkoutBox').hidden = !computeCart().qty;
+      renderCart();
+      $('cartDlg').showModal();
+    });
+
+    $('btnShowCheckout').addEventListener('click', () => {
+      $('checkoutBox').hidden = false;
+      loadSavedAddressIntoForm();
+      renderCart();
+      $('coNama').focus();
+    });
+
+    $('btnClearSavedAddress').addEventListener('click', () => {
+      localStorage.removeItem('alamat_terakhir');
+      $('checkoutForm').reset();
+      $('savedAddressNote').hidden = true;
+      $('btnClearSavedAddress').hidden = true;
+      toast('Alamat tersimpan sudah dihapus.');
+    });
+
+    $('btnCancelCheckout').addEventListener('click', () => {
+      $('checkoutBox').hidden = true;
+      renderCart();
+    });
+
+    $('footerOrders').addEventListener('click', openOrdersDialog);
+
+    $('btnShareProduct').addEventListener('click', async () => {
+      const p = state.data.produk.find((x) => x.id === state.activeProductId);
+      if (!p) return;
+      const url = new URL(location.href);
+      url.searchParams.set('sku', skuOf(p));
+      try {
+        await navigator.clipboard.writeText(url.toString());
+        toast('Link produk berhasil disalin!', 'success');
+      } catch {
+        toast('Gagal menyalin link produk.', 'error');
+      }
+    });
+
+    $('checkoutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const h = computeCart();
+      if (!h.items.length) {
+        toast('Keranjang masih kosong.', 'error');
+        return;
+      }
+      if (!state.data.wa) {
+        toast('Nomor WhatsApp toko belum diatur.', 'error');
+        return;
+      }
+
+      const f = e.target;
+      saveAddressFromForm(f);
+      const now = new Date();
+      const orderNo =
+        'ORD-' +
+        [now.getFullYear() % 100, now.getMonth() + 1, now.getDate()].map((n) => String(n).padStart(2, '0')).join('') +
+        '-' +
+        String(Date.now()).slice(-4);
+
+      const lines = [
+        'Halo Acil Idang Store, saya mau pesan:',
+        `No Pesanan: ${orderNo}`,
+        ...h.items.map((item) => `- [SKU ${skuOf(item)}] ${item.displayName} x${item.q} = ${rp(item.harga * item.q)}`),
+        `Total belanja: ${rp(h.sub)}`,
+        `Pembayaran: ${f.bayar.value}`,
+        `Ekspedisi: ${f.ekspedisi.value} (perkiraan ${formatWeight(h.grams)})`,
+        ...(f.catatan.value.trim() ? [`Catatan: ${f.catatan.value.trim()}`] : []),
+        'Mohon info ongkir, total akhir, dan cara pelunasan.',
+        '',
+        `Nama: ${f.nama.value.trim()}`,
+        `No HP: ${f.hp.value.trim()}`,
+        `Jalan: ${f.jalan.value.trim()}`,
+        `RT/RW: ${f.rt.value.trim() || '-'}/${f.rw.value.trim() || '-'}`,
+        `No Rumah: ${f.elements.no.value.trim()}`,
+        `Kecamatan: ${f.kec.value.trim()}`,
+        `Kota/Kab: ${f.kota.value.trim()}`,
+        `Provinsi: ${f.prov.value.trim() || '-'}`,
+        `Patokan: ${f.patokan.value.trim() || '-'}`
+      ];
+      const msg = lines.join('\n');
+      const waUrl = `https://wa.me/${state.data.wa}?text=${encodeURIComponent(msg)}`;
+
+      const history = safeJsonParse(localStorage.getItem('pesanan'), []);
+      const nextHistory = [
+        {
+          order: orderNo,
+          tgl: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }),
+          total: h.sub,
+          isi: h.items.map((item) => `${item.displayName} x${item.q}`),
+          waUrl
+        },
+        ...(Array.isArray(history) ? history : [])
+      ].slice(0, 25);
+
+      try {
+        localStorage.setItem('pesanan', JSON.stringify(nextHistory));
+        localStorage.setItem('terakhir', JSON.stringify(state.cart));
+      } catch {
+        /* abaikan quota error */
+      }
+
+      state.cart = {};
+      saveCart();
+      $('checkoutBox').hidden = true;
+      $('cartSummary').hidden = true;
+      $('orderSuccessMeta').textContent = `No. Pesanan ${orderNo} • Subtotal ${rp(h.sub)} (+ ongkir)`;
+      $('orderMessagePreview').value = msg;
+      $('orderWaLink').href = waUrl;
+      $('orderSuccess').hidden = false;
+      renderCart();
+
+      window.open(waUrl, '_blank', 'noopener');
+    });
+
+    $('btnCopyOrder').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText($('orderMessagePreview').value);
+        toast('Teks pesanan disalin!', 'success');
+      } catch {
+        $('orderMessagePreview').select();
+        toast('Tekan Ctrl+C untuk menyalin pesan.');
+      }
+    });
+
+    $('btnDoneOrder').addEventListener('click', () => {
+      $('orderSuccess').hidden = true;
+      $('cartDlg').close();
+      renderCart();
+    });
+
+    document.querySelector('.mobile-nav').addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-nav]');
+      if (!btn) return;
+      const nav = btn.dataset.nav;
+      if (nav === 'order') return openOrdersDialog();
+      if (nav === 'cart') {
+        $('orderSuccess').hidden = true;
+        renderCart();
+        return $('cartDlg').showModal();
+      }
+      document.querySelectorAll('.mobile-nav button').forEach((b) => b.classList.toggle('active', b === btn));
+      state.onlyFav = nav === 'fav';
+      state.onlySale = false;
+      if (nav === 'home') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        render();
+        $('produk').scrollIntoView({ behavior: 'smooth' });
+        return;
+      }
+      render();
+    });
+  }
+
+  function handleDeepLink() {
+    const sku = new URLSearchParams(location.search).get('sku');
+    if (!sku) return;
+    const match = state.data.produk.find((p) => skuOf(p).toLowerCase() === sku.trim().toLowerCase());
+    if (match) openProductDetail(match.id);
+  }
+
+  async function loadInitialData() {
+    try {
+      const res = await fetch('products.json?t=' + Date.now(), { cache: 'no-store' });
+      if (!res.ok) throw new Error('products.json tidak ditemukan');
+      const json = await res.json();
+      if (json && Array.isArray(json.produk)) {
+        state.data = normalizeStoreData(json);
+      } else if (json && typeof json === 'object') {
+        state.data = normalizeStoreData({ ...window.DEFAULT_STORE_DATA, ...json });
+      }
+    } catch {
+      /* Fallback ke DEFAULT_STORE_DATA saat dibuka via file:// atau offline */
+    }
+    render();
+    handleDeepLink();
+  }
+
+  window.StoreApp = {
+    $,
+    rp,
+    esc,
+    safeJsonParse,
+    toast,
+    skuOf,
+    photosOf,
+    parseSizes,
+    totalStock,
+    getData: getStoreData,
+    setData: setStoreData,
+    render,
+    clearCartForProduct: (id) => {
+      for (const k of Object.keys(state.cart)) {
+        if (k.startsWith(id + '|')) delete state.cart[k];
+      }
+      saveCart();
+    }
+  };
+
+  bindEvents();
+  render();
+  loadInitialData();
+})();
+
+</script>
+<script>
+/* ==========================================================================
+   Acil Idang Store — Admin Panel & GitHub CMS
+   ========================================================================== */
+(function () {
+  'use strict';
+
+  const { $, rp, esc, safeJsonParse, toast, skuOf, photosOf, parseSizes, totalStock, getData, setData, render, clearCartForProduct } = window.StoreApp;
+
+  const ADMIN_USER = 'Adminbjm';
+  const ADMIN_HASH = '8ab7c32fd6f3180e831bb63a372a05761e44628aa229ef467ac4cf6d5e361cf7';
+  const SPEC_KEYS = ['merek', 'warna', 'bahan', 'kondisi', 'untuk', 'isi'];
+
+  let currentFileSha = null;
+  let dirty = false;
+  let editingPhotos = [];
+
+  const sha256Hex = async (text) => {
+    if (!window.crypto || !window.crypto.subtle) {
+      throw new Error('Login admin membutuhkan HTTPS atau localhost (di GitHub Pages otomatis aman).');
+    }
+    const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+  };
+
+  const toBase64Utf8 = (str) => {
+    const bytes = new TextEncoder().encode(str);
+    let binary = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(binary);
+  };
+
+  function setStatus(message, type = 'info') {
+    const el = $('adminStatus');
+    if (!el) return;
+    el.textContent = message;
+    el.className = 'status-banner' + (type === 'success' ? ' is-success' : type === 'error' ? ' is-error' : '');
+    el.hidden = !message;
+  }
+
+  function markDirty(isDirty) {
+    dirty = isDirty;
+    const pill = $('adminSyncPill');
+    if (!pill) return;
+    if (isDirty) {
+      pill.textContent = 'Belum ditayangkan';
+      pill.className = 'admin-status-pill is-dirty';
+    } else if (currentFileSha) {
+      pill.textContent = 'Sinkron GitHub';
+      pill.className = 'admin-status-pill is-synced';
+    } else {
+      pill.textContent = 'Lokal';
+      pill.className = 'admin-status-pill';
+    }
+  }
+
+  function getSavedToken() {
+    return sessionStorage.getItem('gh_token') || localStorage.getItem('token') || '';
+  }
+
+  function persistGithubConfig() {
+    const repo = $('ghRepo').value.trim();
+    const branch = $('ghBranch').value.trim() || 'main';
+    const token = $('ghToken').value.trim();
+    const remember = $('ghRemember').checked;
+
+    localStorage.setItem('repo', repo);
+    localStorage.setItem('branch', branch);
+    if (remember && token) {
+      localStorage.setItem('token', token);
+      sessionStorage.removeItem('gh_token');
+    } else {
+      localStorage.removeItem('token');
+      if (token) sessionStorage.setItem('gh_token', token);
+      else sessionStorage.removeItem('gh_token');
+    }
+  }
+
+  function getSales() {
+    const sales = safeJsonParse(localStorage.getItem('jual'), {});
+    return sales && typeof sales === 'object' ? sales : {};
+  }
+
+  function saveSales(obj) {
+    localStorage.setItem('jual', JSON.stringify(obj));
+  }
+
+  function switchTab(tabName) {
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabName);
+    });
+    document.querySelectorAll('.tab-panel').forEach((panel) => {
+      panel.hidden = panel.dataset.panel !== tabName;
+    });
+  }
+
+  function formatTestimonials(list) {
+    if (!Array.isArray(list)) return '';
+    return list
+      .map((t) => `${t.nama || ''} | ${t.kota || ''} | ${t.rating || 5} | ${t.pesan || ''}`)
+      .join('\n');
+  }
+
+  function parseTestimonials(raw) {
+    return String(raw || '')
+      .split('\n')
+      .map((line) => line.trim())
+      .filter(Boolean)
+      .map((line) => {
+        const parts = line.split('|').map((s) => s.trim());
+        if (parts.length >= 4) {
+          return { nama: parts[0], kota: parts[1], rating: Number(parts[2]) || 5, pesan: parts.slice(3).join(' | ') };
+        }
+        return { nama: parts[0] || 'Pelanggan', kota: '', rating: 5, pesan: parts.slice(1).join(' ') || parts[0] };
+      })
+      .filter((t) => t.pesan);
+  }
+
+  function fillSettingsForm() {
+    const d = getData();
+    $('setWa').value = d.wa || '';
+    $('setDiskon').value = d.diskon || '';
+    $('setEyebrow').value = d.eyebrow || '';
+    $('setInfo').value = d.info || '';
+    $('setPromo').value = d.promo || '';
+    $('setTentang').value = d.tentang || '';
+    $('setKotaAsal').value = d.kotaAsal || '';
+    $('setIg').value = d.ig || '';
+    $('setTiktok').value = d.tiktok || '';
+    $('setMarketplace').value = d.marketplace || '';
+    $('setKebijakan').value = d.kebijakanRetur || '';
+    $('setTestimoni').value = formatTestimonials(d.testimoni);
+    renderBannerPreview();
+  }
+
+  function renderBannerPreview() {
+    const d = getData();
+    $('bannerPreview').innerHTML = d.banner
+      ? `<div class="photo-thumb" style="width:120px"><img src="${esc(d.banner)}" alt="Preview banner"><button type="button" id="btnRemoveBanner" title="Hapus banner">&times;</button></div>`
+      : '<span class="muted small">Belum ada gambar banner.</span>';
+  }
+
+  function renderEditPhotoPreview() {
+    const box = $('editPhotoPreview');
+    if (!editingPhotos.length) {
+      box.innerHTML = '';
+      return;
+    }
+    box.innerHTML = editingPhotos
+      .map(
+        (src, i) => `
+        <div class="photo-thumb">
+          <img src="${esc(src)}" alt="Foto ${i + 1}">
+          <button type="button" data-remove-photo="${i}" title="Hapus foto">&times;</button>
+        </div>`
+      )
+      .join('');
+  }
+
+  function renderDashboard() {
+    const d = getData();
+    const salesEntries = Object.entries(getSales());
+    const revenue = salesEntries.reduce((sum, [, val]) => sum + (Number(val) || 0), 0);
+    const outOfStock = d.produk.filter((p) => totalStock(p) === 0).length;
+
+    $('adminDash').innerHTML = [
+      ['Total Produk', d.produk.length],
+      ['Stok Habis', outOfStock],
+      ['Pesanan Lunas', salesEntries.length],
+      ['Total Penjualan', rp(revenue)]
+    ]
+      .map(([label, val]) => `<div class="stat-card"><span>${label}</span><strong>${esc(val)}</strong></div>`)
+      .join('');
+
+    const alerts = [];
+    d.produk.forEach((p) => {
+      parseSizes(p).forEach((s) => {
+        if (s.stok === 0) alerts.push({ name: `${p.nama} (uk. ${s.u})`, level: 'danger', text: 'Habis' });
+        else if (s.stok <= 2 && s.stok !== Infinity) alerts.push({ name: `${p.nama} (uk. ${s.u})`, level: 'warn', text: `Sisa ${s.stok}` });
+      });
+    });
+
+    $('lowStockList').innerHTML = alerts.length
+      ? alerts
+          .slice(0, 12)
+          .map(
+            (a) =>
+              `<div class="low-stock-row"><span>${esc(a.name)}</span><span class="${a.level === 'danger' ? 'pill-danger' : 'pill-warn'}">${esc(a.text)}</span></div>`
+          )
+          .join('')
+      : '<p style="margin:0">Semua ukuran produk masih memiliki stok aman.</p>';
+  }
+
+  function renderAdminProductList() {
+    const d = getData();
+    const q = $('adminSearchSku').value.trim().toLowerCase();
+    const list = d.produk.filter((p) => `${skuOf(p)} ${p.nama} ${p.merek || ''}`.toLowerCase().includes(q));
+
+    $('adminProductList').innerHTML = list.length
+      ? list
+          .map((p) => {
+            const st = totalStock(p);
+            const stockLabel = st === Infinity ? 'Stok ∞' : st === 0 ? 'Habis' : `Stok ${st}`;
+            return `
+              <div class="admin-item">
+                ${p.foto ? `<img src="${esc(p.foto)}" alt="">` : '<div class="img-fallback">No Img</div>'}
+                <div class="admin-item-info">
+                  <strong>${esc(p.nama)}</strong>
+                  <small>${esc(skuOf(p))} • ${rp(p.harga)} • ${stockLabel}</small>
+                </div>
+                <div class="admin-item-actions">
+                  <button type="button" class="btn btn-outline btn-sm" data-admin-edit="${esc(p.id)}">Ubah</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-admin-dup="${esc(p.id)}">Duplikat</button>
+                  <button type="button" class="btn btn-danger-outline btn-sm" data-admin-del="${esc(p.id)}">Hapus</button>
+                </div>
+              </div>`;
+          })
+          .join('')
+      : '<p class="muted small">Tidak ada produk yang cocok.</p>';
+  }
+
+  function renderSales() {
+    const entries = Object.entries(getSales()).reverse();
+    const total = entries.reduce((sum, [, v]) => sum + (Number(v) || 0), 0);
+    $('salesSummary').textContent = `${entries.length} pesanan lunas • Total ${rp(total)} (belum termasuk ongkir)`;
+    $('salesList').innerHTML = entries.length
+      ? entries
+          .map(
+            ([orderNo, amount]) => `
+            <div class="admin-item">
+              <div class="admin-item-info">
+                <strong>${esc(orderNo)}</strong>
+                <small>${rp(amount)}</small>
+              </div>
+              <button type="button" class="btn btn-danger-outline btn-sm" data-del-sale="${esc(orderNo)}">Hapus</button>
+            </div>`
+          )
+          .join('')
+      : '<p class="muted small">Belum ada penjualan yang dicatat di perangkat ini.</p>';
+  }
+
+  window.onStoreRender = () => {
+    if ($('adminDlg').open) {
+      renderDashboard();
+      renderAdminProductList();
+      renderSales();
+    }
+  };
+
+  function resetProductForm() {
+    const f = $('productForm');
+    f.reset();
+    f.elements.id.value = '';
+    editingPhotos = [];
+    $('productFormTitle').textContent = 'Tambah Produk Baru';
+    $('btnSaveProduct').textContent = 'Simpan Produk';
+    renderEditPhotoPreview();
+  }
+
+  function editProduct(id) {
+    const p = getData().produk.find((x) => x.id === id);
+    if (!p) return;
+    const f = $('productForm');
+    resetProductForm();
+    for (const k of ['id', 'sku', 'nama', 'harga', 'lama', 'berat', 'kategori', 'label', 'ukuran', 'detail', ...SPEC_KEYS]) {
+      if (f.elements[k]) f.elements[k].value = p[k] || '';
+    }
+    editingPhotos = [...photosOf(p)];
+    $('productFormTitle').textContent = `Edit Produk: ${p.nama}`;
+    $('btnSaveProduct').textContent = 'Simpan Perubahan';
+    renderEditPhotoPreview();
+    switchTab('products');
+    f.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function duplicateProduct(id) {
+    const d = getData();
+    const p = d.produk.find((x) => x.id === id);
+    if (!p) return;
+    const newId = String(Date.now()) + Math.floor(Math.random() * 90 + 10);
+    let candidateSku = 'AIS-' + newId.slice(-6).toUpperCase();
+    while (d.produk.some((x) => skuOf(x) === candidateSku)) {
+      candidateSku = 'AIS-' + String(Math.floor(100000 + Math.random() * 899999));
+    }
+    const copy = {
+      ...p,
+      id: newId,
+      sku: candidateSku,
+      nama: p.nama + ' (Salinan)',
+      fotos: [...photosOf(p)]
+    };
+    setData({ ...d, produk: [copy, ...d.produk] });
+    markDirty(true);
+    setStatus('Produk berhasil diduplikasi. Ubah detailnya lalu klik "Tayangkan".', 'success');
+  }
+
+  async function compressImage(file, maxDim = 960, quality = 0.78) {
+    const bitmap = await createImageBitmap(file);
+    const ratio = Math.min(1, maxDim / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * ratio));
+    canvas.height = Math.max(1, Math.round(bitmap.height * ratio));
+    canvas.getContext('2d').drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    if (typeof bitmap.close === 'function') bitmap.close();
+    return canvas.toDataURL('image/jpeg', quality);
+  }
+
+  async function githubApi(path, options = {}) {
+    const repo = $('ghRepo').value.trim();
+    const token = $('ghToken').value.trim();
+    if (!repo || !repo.includes('/')) {
+      throw new Error('Isi nama Repository GitHub dengan format: username/nama-repo');
+    }
+    if (!token) {
+      throw new Error('Isi Personal Access Token GitHub terlebih dahulu.');
+    }
+    const headers = {
+      Authorization: 'Bearer ' + token,
+      Accept: options.accept || 'application/vnd.github+json',
+      ...(options.body ? { 'Content-Type': 'application/json' } : {})
+    };
+    return fetch(`https://api.github.com/repos/${repo}/contents/${path}${options.query || ''}`, {
+      method: options.method || 'GET',
+      cache: 'no-store',
+      headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    });
+  }
+
+  async function pullFromGithub() {
+    const branch = $('ghBranch').value.trim() || 'main';
+    persistGithubConfig();
+    setStatus('Mengambil data terbaru dari GitHub...');
+    try {
+      const metaRes = await githubApi('products.json', { query: `?ref=${encodeURIComponent(branch)}` });
+      if (metaRes.status === 404) {
+        currentFileSha = null;
+        setStatus('File products.json belum ada di repo. Klik "Tayangkan Perubahan" untuk membuatnya pertama kali.');
+        markDirty(dirty);
+        return;
+      }
+      if (!metaRes.ok) {
+        throw new Error(`Gagal membaca GitHub (${metaRes.status}). Periksa nama repo, branch, dan izin token.`);
+      }
+      const meta = await metaRes.json();
+      currentFileSha = meta.sha;
+
+      const rawRes = await githubApi('products.json', {
+        accept: 'application/vnd.github.raw+json',
+        query: `?ref=${encodeURIComponent(branch)}`
+      });
+      if (!rawRes.ok) throw new Error(`Gagal memuat isi products.json (${rawRes.status}).`);
+      const remoteData = await rawRes.json();
+      setData(remoteData);
+      fillSettingsForm();
+      markDirty(false);
+      setStatus('Data terbaru dari GitHub berhasil dimuat!', 'success');
+    } catch (err) {
+      setStatus(err.message, 'error');
+    }
+  }
+
+  async function publishToGithub() {
+    const branch = $('ghBranch').value.trim() || 'main';
+    persistGithubConfig();
+    const d = JSON.parse(JSON.stringify(getData()));
+
+    try {
+      setStatus('Memeriksa versi products.json di GitHub...');
+      const checkRes = await githubApi('products.json', { query: `?ref=${encodeURIComponent(branch)}` });
+      if (checkRes.ok) {
+        const meta = await checkRes.json();
+        currentFileSha = meta.sha;
+      } else if (checkRes.status === 404) {
+        currentFileSha = null;
+      } else {
+        throw new Error(`Tidak bisa mengakses repo (${checkRes.status}). Cek nama repo dan token.`);
+      }
+
+      const uploadImage = async (src, namePrefix) => {
+        if (!src || !src.startsWith('data:image/')) return src;
+        const safePrefix = String(namePrefix).replace(/[^a-zA-Z0-9_-]/g, '') || 'img';
+        const path = `foto/${safePrefix}-${Date.now()}.jpg`;
+        const b64 = src.split(',')[1];
+        const res = await githubApi(path, {
+          method: 'PUT',
+          body: { message: `Upload foto ${safePrefix}`, content: b64, branch }
+        });
+        if (!res.ok) throw new Error(`Gagal mengunggah foto (${res.status}).`);
+        return path;
+      };
+
+      for (const p of d.produk) {
+        const photos = photosOf(p);
+        for (let i = 0; i < photos.length; i++) {
+          if (photos[i].startsWith('data:image/')) {
+            setStatus(`Mengunggah foto "${p.nama}" (${i + 1}/${photos.length})...`);
+            photos[i] = await uploadImage(photos[i], `${p.id}-${i}`);
+          }
+        }
+        p.fotos = photos;
+        p.foto = photos[0] || '';
+      }
+
+      if (d.banner && d.banner.startsWith('data:image/')) {
+        setStatus('Mengunggah gambar banner...');
+        d.banner = await uploadImage(d.banner, 'banner');
+      }
+
+      setStatus('Menyimpan products.json ke GitHub...');
+      const payload = {
+        message: `Update katalog toko (${new Date().toLocaleString('id-ID')})`,
+        content: toBase64Utf8(JSON.stringify(d, null, 2)),
+        branch,
+        ...(currentFileSha ? { sha: currentFileSha } : {})
+      };
+      const putRes = await githubApi('products.json', { method: 'PUT', body: payload });
+      if (!putRes.ok) throw new Error(`Gagal menyimpan products.json (${putRes.status}).`);
+
+      const putJson = await putRes.json();
+      currentFileSha = putJson.content?.sha || null;
+      setData(d);
+      fillSettingsForm();
+      markDirty(false);
+      setStatus('Berhasil ditayangkan! Perubahan akan aktif di GitHub Pages dalam 1–2 menit.', 'success');
+      toast('Katalog berhasil ditayangkan ke GitHub!', 'success');
+    } catch (err) {
+      setStatus(err.message, 'error');
+      switchTab('publish');
+    }
+  }
+
+  function exportJson() {
+    const blob = new Blob([JSON.stringify(getData(), null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `products-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('File backup products.json diunduh.', 'success');
+  }
+
+  function exportSalesCsv() {
+    const entries = Object.entries(getSales());
+    if (!entries.length) return toast('Belum ada data penjualan untuk diekspor.', 'error');
+    const csv = ['No Pesanan,Total Belanja (Rp)', ...entries.map(([k, v]) => `"${k}",${Number(v) || 0}`)].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `rekap-penjualan-${new Date().toISOString().slice(0, 10)}.csv`;
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Rekap penjualan CSV berhasil diunduh.', 'success');
+  }
+
+  function bindAdminEvents() {
+    $('btnOpenLogin').addEventListener('click', () => {
+      $('loginError').hidden = true;
+      $('loginDlg').showModal();
+    });
+
+    $('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      let hash;
+      try {
+        hash = await sha256Hex(f.p.value);
+      } catch (err) {
+        $('loginError').textContent = err.message;
+        $('loginError').hidden = false;
+        return;
+      }
+      if (f.u.value.trim() !== ADMIN_USER || hash !== ADMIN_HASH) {
+        $('loginError').textContent = 'Username atau password salah.';
+        $('loginError').hidden = false;
+        return;
+      }
+      f.reset();
+      $('loginDlg').close();
+
+      $('ghRepo').value = localStorage.getItem('repo') || '';
+      $('ghBranch').value = localStorage.getItem('branch') || 'main';
+      const savedToken = getSavedToken();
+      $('ghToken').value = savedToken;
+      $('ghRemember').checked = Boolean(localStorage.getItem('token'));
+
+      fillSettingsForm();
+      renderDashboard();
+      renderAdminProductList();
+      renderSales();
+      markDirty(dirty);
+      $('adminDlg').showModal();
+
+      if ($('ghRepo').value && $('ghToken').value) {
+        pullFromGithub();
+      }
+    });
+
+    document.querySelector('.admin-tabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-tab]');
+      if (btn) switchTab(btn.dataset.tab);
+    });
+
+    $('btnResetProduct').addEventListener('click', resetProductForm);
+
+    $('productForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const id = f.elements.id.value || String(Date.now());
+      const files = [...f.foto.files];
+      const keepPhotos = f.ganti.checked && files.length ? [] : [...editingPhotos];
+
+      if (keepPhotos.length + files.length > 10) {
+        return setStatus(`Maksimal 10 foto per produk (saat ini ${keepPhotos.length} foto).`, 'error');
+      }
+
+      const fotos = [...keepPhotos];
+      try {
+        for (const file of files) {
+          setStatus(`Mengompres foto ${file.name}...`);
+          fotos.push(await compressImage(file));
+        }
+      } catch {
+        return setStatus('Salah satu file foto tidak didukung atau rusak. Gunakan JPG, PNG, atau WebP.', 'error');
+      }
+
+      const d = getData();
+      const sku = (f.sku.value.trim() || 'AIS-' + id.slice(-6)).toUpperCase();
+      if (d.produk.some((x) => x.id !== id && skuOf(x) === sku)) {
+        return setStatus(`No. SKU "${sku}" sudah digunakan produk lain.`, 'error');
+      }
+
+      const product = {
+        id,
+        sku,
+        nama: f.nama.value.trim(),
+        harga: Number(f.harga.value) || 0,
+        lama: Number(f.lama.value) || 0,
+        berat: Math.max(1, Number(f.berat.value) || 1000),
+        kategori: f.kategori.value.trim(),
+        label: f.label.value,
+        ukuran: f.ukuran.value.trim(),
+        detail: f.detail.value.trim(),
+        ...Object.fromEntries(SPEC_KEYS.map((k) => [k, f.elements[k].value.trim()])),
+        fotos,
+        foto: fotos[0] || ''
+      };
+
+      const nextList = [...d.produk];
+      const idx = nextList.findIndex((p) => p.id === id);
+      if (idx < 0) nextList.unshift(product);
+      else nextList[idx] = { ...nextList[idx], ...product };
+
+      setData({ ...d, produk: nextList });
+      resetProductForm();
+      markDirty(true);
+      setStatus('Produk tersimpan sementara. Klik "Tayangkan" untuk memperbarui GitHub Pages.', 'success');
+    });
+
+    $('editPhotoPreview').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-remove-photo]');
+      if (!btn) return;
+      editingPhotos.splice(Number(btn.dataset.removePhoto), 1);
+      renderEditPhotoPreview();
+    });
+
+    $('adminProductList').addEventListener('click', (e) => {
+      const editBtn = e.target.closest('[data-admin-edit]');
+      if (editBtn) return editProduct(editBtn.dataset.adminEdit);
+
+      const dupBtn = e.target.closest('[data-admin-dup]');
+      if (dupBtn) return duplicateProduct(dupBtn.dataset.adminDup);
+
+      const delBtn = e.target.closest('[data-admin-del]');
+      if (delBtn) {
+        const id = delBtn.dataset.adminDel;
+        const p = getData().produk.find((x) => x.id === id);
+        if (!p || !confirm(`Hapus produk "${p.nama}"?`)) return;
+        clearCartForProduct(id);
+        setData({ ...getData(), produk: getData().produk.filter((x) => x.id !== id) });
+        markDirty(true);
+        setStatus(`Produk "${p.nama}" dihapus. Klik "Tayangkan" untuk menyimpan ke GitHub.`);
+      }
+    });
+
+    $('adminSearchSku').addEventListener('input', renderAdminProductList);
+
+    const bindSetting = (id, key, transform = (v) => v) => {
+      $(id).addEventListener('input', (e) => {
+        setData({ ...getData(), [key]: transform(e.target.value) });
+        markDirty(true);
+      });
+    };
+
+    bindSetting('setWa', 'wa', (v) => v.replace(/\D/g, '').replace(/^0/, '62'));
+    bindSetting('setDiskon', 'diskon', (v) => v.replace(/\D/g, '').slice(0, 2));
+    bindSetting('setEyebrow', 'eyebrow');
+    bindSetting('setInfo', 'info');
+    bindSetting('setPromo', 'promo');
+    bindSetting('setTentang', 'tentang');
+    bindSetting('setKotaAsal', 'kotaAsal');
+    bindSetting('setIg', 'ig');
+    bindSetting('setTiktok', 'tiktok');
+    bindSetting('setMarketplace', 'marketplace');
+    bindSetting('setKebijakan', 'kebijakanRetur');
+    bindSetting('setTestimoni', 'testimoni', parseTestimonials);
+
+    $('setBanner').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImage(file, 1280, 0.8);
+        setData({ ...getData(), banner: dataUrl });
+        renderBannerPreview();
+        markDirty(true);
+        setStatus('Gambar banner diperbarui sementara. Klik "Tayangkan" untuk menyimpan ke GitHub.', 'success');
+      } catch {
+        setStatus('File banner tidak didukung atau rusak. Gunakan JPG, PNG, atau WebP.', 'error');
+        e.target.value = '';
+      }
+    });
+
+    $('bannerPreview').addEventListener('click', (e) => {
+      if (e.target.id === 'btnRemoveBanner') {
+        setData({ ...getData(), banner: '' });
+        renderBannerPreview();
+        markDirty(true);
+      }
+    });
+
+    $('ghRepo').addEventListener('change', persistGithubConfig);
+    $('ghBranch').addEventListener('change', persistGithubConfig);
+    $('ghToken').addEventListener('change', persistGithubConfig);
+    $('ghRemember').addEventListener('change', persistGithubConfig);
+
+    $('btnPullGithub').addEventListener('click', pullFromGithub);
+    $('btnPublishGithub').addEventListener('click', publishToGithub);
+    $('btnQuickPublish').addEventListener('click', publishToGithub);
+
+    $('btnExportJson').addEventListener('click', exportJson);
+    $('btnImportJson').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const json = JSON.parse(await file.text());
+        if (!json || !Array.isArray(json.produk)) throw new Error('Format JSON tidak valid (harus memiliki array "produk").');
+        setData(json);
+        fillSettingsForm();
+        markDirty(true);
+        setStatus('Backup JSON berhasil diimpor. Klik "Tayangkan" jika ingin upload ke GitHub.', 'success');
+      } catch (err) {
+        setStatus('Gagal impor JSON: ' + err.message, 'error');
+      }
+      e.target.value = '';
+    });
+
+    $('btnAdminLogout').addEventListener('click', () => {
+      localStorage.removeItem('token');
+      sessionStorage.removeItem('gh_token');
+      $('ghToken').value = '';
+      $('ghRemember').checked = false;
+      $('adminDlg').close();
+      toast('Berhasil keluar dan token telah dihapus.');
+    });
+
+    $('btnRecordSale').addEventListener('click', () => {
+      const text = $('salesPaste').value;
+      const ordMatch = text.match(/ORD-\d{6}-\d{4}/);
+      const totMatch = text.match(/(?:Total|Subtotal)\s*belanja:\s*Rp\s*([\d.]+)/i);
+      if (!ordMatch || !totMatch) {
+        return setStatus('No. Pesanan (ORD-...) atau Total belanja tidak ditemukan dalam teks.', 'error');
+      }
+      const next = { ...getSales(), [ordMatch[0]]: Number(totMatch[1].replace(/\./g, '')) || 0 };
+      saveSales(next);
+      $('salesPaste').value = '';
+      renderSales();
+      renderDashboard();
+      setStatus(`Pesanan ${ordMatch[0]} berhasil dicatat.`, 'success');
+    });
+
+    $('salesList').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-del-sale]');
+      if (!btn) return;
+      const orderNo = btn.dataset.delSale;
+      if (!confirm(`Hapus catatan penjualan ${orderNo}?`)) return;
+      const next = { ...getSales() };
+      delete next[orderNo];
+      saveSales(next);
+      renderSales();
+      renderDashboard();
+    });
+
+    $('btnExportSalesCsv').addEventListener('click', exportSalesCsv);
+  }
+
+  bindAdminEvents();
+})();
+
+</script>
 </body>
 </html>
